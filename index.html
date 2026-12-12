@@ -37,14 +37,14 @@
   <section id="watch" class="screen">
     <header class="w-head">
       <img class="logo logo-sm" src="logo.png" alt="우리집 데이케어센터">
-      <p id="status" class="status">자리를 지정해 주세요</p>
+      <p id="status" class="status">앉아 계신 분을 눌러 자리를 정해 주세요</p>
     </header>
 
     <div class="stage" id="stage">
       <video id="video" playsinline muted></video>
       <canvas id="overlay"></canvas>
       <div id="panel" class="panel"></div>
-      <div id="drawHint" class="draw-hint">화면에서 어르신이 앉는 자리를<br>손가락으로 끌어 네모로 감싸 주세요</div>
+      <div id="drawHint" class="draw-hint">앉아 계신 분의 <b>초록 점</b>을 한 번 눌러 주세요</div>
     </div>
 
     <div class="btn-row">
@@ -69,6 +69,12 @@
         <input id="emptySlider" type="range" min="1" max="15" step="1" value="3">
       </label>
       <button id="testBtn" class="small-btn">🔔 알람 소리 시험</button>
+      <label>구글 시트 저장 주소 <small>(Apps Script 웹 앱 URL, 비우면 이 기기에만 저장)</small>
+        <input id="sheetUrl" type="text" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec">
+      </label>
+      <p class="tuner-note">시트로 보내는 값: 시각, 자리 이름, 종류, 확인까지 걸린 초. 영상·사진은 보내지 않습니다.</p>
+      <button id="sheetTest" class="small-btn" disabled>📄 시트 연결 시험</button>
+      <p id="sheetMsg" class="tuner-note"></p>
       <button id="resetBtn" class="small-btn">처음 값으로 되돌리기</button>
     </details>
 

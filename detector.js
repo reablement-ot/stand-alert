@@ -16,6 +16,27 @@ export function upperPoint(lm) {
   return null;
 }
 
+// 앉아 있는 사람의 관절 위치로 '자리 네모'를 자동으로 만듭니다 (머리~엉덩이 + 여유)
+export function zoneFromPose(lm) {
+  const ok = (p) => p && (p.visibility ?? 1) >= VIS;
+  const up = upperPoint(lm);
+  if (!up) return null;
+  const pts = [0, 2, 5, 7, 8, 11, 12, 13, 14, 23, 24].map((i) => lm[i]).filter(ok);
+  let x0 = Math.min(...pts.map((p) => p.x)), x1 = Math.max(...pts.map((p) => p.x));
+  let y0 = Math.min(...pts.map((p) => p.y)), y1 = Math.max(...pts.map((p) => p.y));
+  const hipsSeen = ok(lm[23]) || ok(lm[24]);
+  const shW = ok(lm[11]) && ok(lm[12]) ? Math.abs(lm[11].x - lm[12].x) : 0.12;
+  if (!hipsSeen) y1 = Math.max(y1, up.y + shW * 1.6);   // 엉덩이가 가려졌으면 어깨 아래로 늘림
+  const w = Math.max(x1 - x0, shW) , h = Math.max(y1 - y0, 0.12);
+  x0 -= w * 0.35; x1 += w * 0.35; y0 -= h * 0.15; y1 += h * 0.15;
+  const c = (v) => Math.min(1, Math.max(0, v));
+  x0 = c(x0); x1 = c(x1); y0 = c(y0); y1 = c(y1);
+  const z = { x: x0, y: y0, w: Math.max(x1 - x0, 0.15), h: Math.max(y1 - y0, 0.2) };
+  if (z.x + z.w > 1) z.x = 1 - z.w;
+  if (z.y + z.h > 1) z.y = 1 - z.h;
+  return z;
+}
+
 const inZone = (p, z) => p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h;
 
 export class StandDetector {
