@@ -28,6 +28,8 @@ document.title = APP.title;
 $("appTitle").textContent = APP.title;
 if (APP.fontSize) document.documentElement.style.setProperty("--base", `${Number(APP.fontSize)}px`);
 $("startBtn").addEventListener("click", start);
+// 설정과 기록은 카메라를 켜기 전에도 바로 쓸 수 있게 처음부터 연결합니다
+window.addEventListener("DOMContentLoaded", () => { setupSettings(); renderLog(); });
 
 async function start() {
   $("startBtn").disabled = true;
@@ -42,8 +44,6 @@ async function start() {
     $("start").classList.remove("active");
     $("watch").classList.add("active");
     setupZoneDrawing();
-    setupSettings();
-    renderLog();
     refreshUI();
     requestAnimationFrame(loop);
   } catch (err) {
